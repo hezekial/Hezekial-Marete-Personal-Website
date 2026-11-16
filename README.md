@@ -1,6 +1,6 @@
-# Alfredo Borodowski Website Concept
+# Website Concept
 
-A standalone responsive website inspired by the public Alfredo Borodowski leadership site. It uses original page copy and a distinct layout rather than copying the source site's artwork, logos, or testimonials.
+A standalone responsive website. It uses original page copy and a distinct layout rather than copying the source site's artwork, logos, or testimonials.
 
 ## Files
 
