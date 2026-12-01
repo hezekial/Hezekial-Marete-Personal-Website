@@ -29,6 +29,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .site-header { position: sticky; z-index: 20; top: 0; width: 100%; min-height: 78px; padding: 0 max(48px, calc((100% - var(--content)) / 2)); display: flex; justify-content: space-between; align-items: center; gap: 30px; background: rgba(247, 246, 242, .96); border-bottom: 1px solid rgba(27, 26, 36, .08); backdrop-filter: blur(14px); }
 .brand { color: rgb(167, 18, 115); display: flex; flex-direction: column; font-family: var(--display); font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: .01em; }
 .brand span { color: var(--muted); font-size: 10px; font-weight: 600; }
+.brand-image { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; object-fit: cover; }
 .main-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); font-size: 11px; font-weight: 600; }
 .main-nav > a:not(.nav-cta) { transition: color 160ms ease; }
 .main-nav > a:not(.nav-cta):hover { color: #80621f; }
@@ -238,6 +239,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: 0; }
   html { scroll-padding-top: 70px; }
   .site-header { min-height: 70px; padding-inline: 22px; }
   .brand { font-size: 12px; }
+  .brand-image { width: 42px; height: 42px; flex-basis: 42px; }
   .menu-toggle { width: 42px; height: 42px; padding: 11px 8px; position: relative; z-index: 22; display: flex; flex-direction: column; justify-content: center; gap: 6px; border: 0; background: transparent; cursor: pointer; }
   .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--night); transition: transform 180ms ease; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
