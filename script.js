@@ -68,6 +68,26 @@ const galleryImages = [
     src: 'Gallery/Hezekial-Marete-Mentorship-programme-at-Lewa-Education-Centre.JPG',
     alt: 'Hezekial Marete speaking to learners during a mentorship session.',
   },
+  {
+    src: 'Gallery/Hezekial-Marete-Certification.jpeg',
+    alt: 'Hezekial Marete receiving a certificate alongside a colleague at the Lewa Education Program.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Inspire.jpeg',
+    alt: 'Hezekial Marete shaking hands with a colleague at an Inspired Kenya event.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Profile2.jpg',
+    alt: 'Portrait of Hezekial Marete looking thoughtfully to the side outdoors.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Sunset.jpg',
+    alt: 'Silhouette of Hezekial Marete holding a drink as the sun sets.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Technician.JPG',
+    alt: 'Hezekial Marete setting up a tablet device at a work table.',
+  },
 ];
 
 const gallerySlidesContainer = document.querySelector('#gallery-slides');
