@@ -35,58 +35,97 @@ const galleryImages = [
   {
     src: 'Gallery/Hezekial-Marete-@-Borana-Conservancy.jpeg',
     alt: 'Hezekial Marete and a colleague beside a vehicle at Borana Conservancy.',
+    caption: 'At Borana Conservancy',
   },
   {
     src: 'Gallery/Hezekial-Marete-Awarded-certification-by-Hon.-John-Kinoti.jpg',
     alt: 'Hezekial Marete receiving a certificate from Hon. John Kinoti.',
+    caption: 'Certification from Hon. John Kinoti',
   },
   {
     src: 'Gallery/Hezekial-Marete-Electrical_installation.JPG',
     alt: 'Hezekial Marete working on an electrical installation.',
+    caption: 'Electrical installation work',
   },
   {
     src: 'Gallery/Hezekial-Marete-Provisioning-of-new-devices.JPG',
     alt: 'Hezekial Marete setting up a device beside an interactive display.',
+    caption: 'Provisioning new devices',
   },
   {
     src: 'Gallery/Hezekial-Marete-Sharing-a-cup-of-tea-with-colleagues.jpg',
     alt: 'Hezekial Marete sharing tea with colleagues at Borana Conservancy.',
+    caption: 'Sharing tea with colleagues',
   },
   {
     src: 'Gallery/Hezekial-Marete-Smart-Board-demonstration-by-Vault-Electronics.JPG',
     alt: 'Hezekial Marete demonstrating a smart board to a classroom audience.',
+    caption: 'Smart board demonstration',
   },
   {
     src: 'Gallery/Hezekial-Marete-Technical_assistance.JPG',
     alt: 'Hezekial Marete helping colleagues with laptop computers.',
+    caption: 'Technical assistance',
   },
   {
     src: 'Gallery/Hezekial-Marete-Tree-planting-Exercise-at-Lewa-Education-Office.jpeg',
     alt: 'Hezekial Marete digging a hole while planting a tree.',
+    caption: 'Tree planting at Lewa',
   },
   {
     src: 'Gallery/Hezekial-Marete-Mentorship-programme-at-Lewa-Education-Centre.JPG',
     alt: 'Hezekial Marete speaking to learners during a mentorship session.',
+    caption: 'Mentorship at Lewa Education Centre',
   },
   {
     src: 'Gallery/Hezekial-Marete-Certification.jpeg',
     alt: 'Hezekial Marete receiving a certificate alongside a colleague at the Lewa Education Program.',
+    caption: 'Certification at Lewa Education Program',
   },
   {
     src: 'Gallery/Hezekial-Marete-Inspire.jpeg',
     alt: 'Hezekial Marete shaking hands with a colleague at an Inspired Kenya event.',
+    caption: 'Inspired Kenya event',
   },
   {
     src: 'Gallery/Hezekial-Marete-Profile2.jpg',
     alt: 'Portrait of Hezekial Marete looking thoughtfully to the side outdoors.',
+    caption: 'Outdoor portrait',
   },
   {
     src: 'Gallery/Hezekial-Marete-Sunset.jpg',
     alt: 'Silhouette of Hezekial Marete holding a drink as the sun sets.',
+    caption: 'At sunset',
   },
   {
     src: 'Gallery/Hezekial-Marete-Technician.JPG',
     alt: 'Hezekial Marete setting up a tablet device at a work table.',
+    caption: 'Setting up a tablet',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-@-Gundua-Sch.jpg',
+    alt: 'Portrait of Hezekial Marete at Gundua School.',
+    caption: 'Gundua School',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-DDC.jpg',
+    alt: 'Hezekial Marete seated among delegates at a DDC event.',
+    caption: 'DDC event',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Hon-Kanyanya.jpg',
+    alt: 'Hezekial Marete and Hon. Kanyanya holding a certificate at an event.',
+    caption: 'With Hon. Kanyanya',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Tablets-deployment.jpg',
+    alt: 'Hezekial Marete demonstrating a tablet in a classroom.',
+    caption: 'Tablet deployment in a classroom',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Ura Gate Sch.jpg',
+    alt: 'Hezekial Marete helping a student use a tablet at Ura Gate School.',
+    caption: 'Supporting learners at Ura Gate School',
   },
 ];
 
@@ -94,17 +133,7 @@ const gallerySlidesContainer = document.querySelector('#gallery-slides');
 const galleryCarousel = document.querySelector('#gallery-carousel');
 
 if (gallerySlidesContainer && galleryCarousel) {
-  const formatCaption = (src) => src
-    .replace(/^.*\//, '')
-    .replace(/(\.[a-z0-9]+)+$/i, '')
-    .replace(/^Hezekial(?:\s+|-)Marete(?:\s*[-–]\s*|-)?/i, '')
-    .replace(/[-_]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/\b\w/g, (char) => char.toUpperCase())
-    .trim();
-
-  const slides = galleryImages.map(({ src, alt }, index) => {
-    const captionText = formatCaption(src) || `Gallery image ${index + 1}`;
+  const slides = galleryImages.map(({ src, alt, caption: captionText }, index) => {
     const slide = document.createElement('div');
     slide.className = index === 0 ? 'gallery-slide is-active' : 'gallery-slide';
     slide.setAttribute('role', 'group');
@@ -142,7 +171,7 @@ if (gallerySlidesContainer && galleryCarousel) {
     button.className = 'gallery-dot';
     button.type = 'button';
     button.setAttribute('aria-current', 'false');
-    button.setAttribute('aria-label', `Show slide ${index + 1}: ${formatCaption(galleryImages[index].src)}`);
+    button.setAttribute('aria-label', `Show slide ${index + 1}: ${galleryImages[index].caption}`);
     button.addEventListener('click', () => {
       showSlide(index);
       startGalleryTimer();
@@ -157,7 +186,7 @@ if (gallerySlidesContainer && galleryCarousel) {
       const isActive = index === activeIndex;
       slide.classList.toggle('is-active', isActive);
       slide.setAttribute('aria-hidden', String(!isActive));
-      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${formatCaption(galleryImages[index].src)}`);
+      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${galleryImages[index].caption}`);
       paginationButtons[index].setAttribute('aria-current', String(isActive));
     });
     counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;

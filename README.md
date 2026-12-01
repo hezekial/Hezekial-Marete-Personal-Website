@@ -19,3 +19,5 @@ Update the text and links in `index.html`, including the scheduling URL and phon
 The contact form submits through FormSubmit to `hezekialmarete@gmail.com`. Confirm the verification email from FormSubmit before expecting messages to be delivered.
 
 The proof-strip organization logos are stored in `assets/logos/`.
+
+Gallery photos are listed in `script.js` in the `galleryImages` array. When adding a photo, add an entry with its `src`, descriptive `alt` text, and concise `caption`; the slider uses the caption for the visible label and accessible slide controls.
