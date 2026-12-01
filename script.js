@@ -32,15 +32,42 @@ document.addEventListener('keydown', (event) => {
 });
 
 const galleryImages = [
-  'Gallery/Hezekial Marete - @ Borana Conservancy.jpeg',
-  'Gallery/Hezekial Marete - Awarded certification by Hon. John Kinoti.jpg',
-  'Gallery/Hezekial Marete - Electrical_installation.JPG',
-  'Gallery/Hezekial Marete - Provisioning of new devices.JPG',
-  'Gallery/Hezekial Marete - Sharing a cup of tea with colleagues.JPG',
-  'Gallery/Hezekial Marete - Smart Board demonstration by Vault Electronics.jpg',
-  'Gallery/Hezekial Marete - Technical_assistance.jpg',
-  'Gallery/Hezekial Marete - Tree planting Exercise at Lewa Education Office.jpeg',
-  'Gallery/Hezekial Marete -Mentorship programme at Lewa Education Centre.jpg',
+  {
+    src: 'Gallery/Hezekial-Marete-@-Borana-Conservancy.jpeg',
+    alt: 'Hezekial Marete and a colleague beside a vehicle at Borana Conservancy.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Awarded-certification-by-Hon.-John-Kinoti.jpg',
+    alt: 'Hezekial Marete receiving a certificate from Hon. John Kinoti.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Electrical_installation.JPG',
+    alt: 'Hezekial Marete working on an electrical installation.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Provisioning-of-new-devices.JPG',
+    alt: 'Hezekial Marete setting up a device beside an interactive display.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Sharing-a-cup-of-tea-with-colleagues.jpg',
+    alt: 'Hezekial Marete sharing tea with colleagues at Borana Conservancy.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Smart-Board-demonstration-by-Vault-Electronics.JPG',
+    alt: 'Hezekial Marete demonstrating a smart board to a classroom audience.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Technical_assistance.JPG',
+    alt: 'Hezekial Marete helping colleagues with laptop computers.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Tree-planting-Exercise-at-Lewa-Education-Office.jpeg',
+    alt: 'Hezekial Marete digging a hole while planting a tree.',
+  },
+  {
+    src: 'Gallery/Hezekial-Marete-Mentorship-programme-at-Lewa-Education-Centre.JPG',
+    alt: 'Hezekial Marete speaking to learners during a mentorship session.',
+  },
 ];
 
 const gallerySlidesContainer = document.querySelector('#gallery-slides');
@@ -50,14 +77,13 @@ if (gallerySlidesContainer && galleryCarousel) {
   const formatCaption = (src) => src
     .replace(/^.*\//, '')
     .replace(/(\.[a-z0-9]+)+$/i, '')
-    .replace(/^Hezekial\s+Marete\s*[-–]\s*/i, '')
-    .replace(/^Hezekial\s+Marete\s*/i, '')
+    .replace(/^Hezekial(?:\s+|-)Marete(?:\s*[-–]\s*|-)?/i, '')
     .replace(/[-_]+/g, ' ')
     .replace(/\s+/g, ' ')
     .replace(/\b\w/g, (char) => char.toUpperCase())
     .trim();
 
-  const slides = galleryImages.map((src, index) => {
+  const slides = galleryImages.map(({ src, alt }, index) => {
     const captionText = formatCaption(src) || `Gallery image ${index + 1}`;
     const slide = document.createElement('div');
     slide.className = index === 0 ? 'gallery-slide is-active' : 'gallery-slide';
@@ -66,7 +92,7 @@ if (gallerySlidesContainer && galleryCarousel) {
 
     const image = document.createElement('img');
     image.src = src;
-    image.alt = captionText;
+    image.alt = alt;
     image.loading = index === 0 ? 'eager' : 'lazy';
 
     const caption = document.createElement('div');
@@ -96,7 +122,7 @@ if (gallerySlidesContainer && galleryCarousel) {
     button.className = 'gallery-dot';
     button.type = 'button';
     button.setAttribute('aria-current', 'false');
-    button.setAttribute('aria-label', `Show slide ${index + 1}: ${formatCaption(galleryImages[index])}`);
+    button.setAttribute('aria-label', `Show slide ${index + 1}: ${formatCaption(galleryImages[index].src)}`);
     button.addEventListener('click', () => {
       showSlide(index);
       startGalleryTimer();
@@ -111,7 +137,7 @@ if (gallerySlidesContainer && galleryCarousel) {
       const isActive = index === activeIndex;
       slide.classList.toggle('is-active', isActive);
       slide.setAttribute('aria-hidden', String(!isActive));
-      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${formatCaption(galleryImages[index])}`);
+      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${formatCaption(galleryImages[index].src)}`);
       paginationButtons[index].setAttribute('aria-current', String(isActive));
     });
     counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
