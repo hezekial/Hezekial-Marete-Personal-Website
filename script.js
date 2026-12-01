@@ -44,8 +44,9 @@ const galleryImages = [
 ];
 
 const gallerySlidesContainer = document.querySelector('#gallery-slides');
+const galleryCarousel = document.querySelector('#gallery-carousel');
 
-if (gallerySlidesContainer) {
+if (gallerySlidesContainer && galleryCarousel) {
   const formatCaption = (src) => src
     .replace(/^.*\//, '')
     .replace(/(\.[a-z0-9]+)+$/i, '')
@@ -60,35 +61,120 @@ if (gallerySlidesContainer) {
     const captionText = formatCaption(src) || `Gallery image ${index + 1}`;
     const slide = document.createElement('div');
     slide.className = index === 0 ? 'gallery-slide is-active' : 'gallery-slide';
-    slide.innerHTML = `
-      <img src="${src}" alt="${captionText}" loading="lazy">
-      <div class="gallery-caption"><span>${captionText}</span></div>
-    `;
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = captionText;
+    image.loading = index === 0 ? 'eager' : 'lazy';
+
+    const caption = document.createElement('div');
+    caption.className = 'gallery-caption';
+    const captionLabel = document.createElement('span');
+    captionLabel.textContent = captionText;
+    caption.appendChild(captionLabel);
+    slide.append(image, caption);
     return slide;
   });
 
   slides.forEach((slide) => gallerySlidesContainer.appendChild(slide));
 
+  const previousButton = galleryCarousel.querySelector('#gallery-prev');
+  const nextButton = galleryCarousel.querySelector('#gallery-next');
+  const toggleButton = galleryCarousel.querySelector('#gallery-toggle');
+  const pagination = galleryCarousel.querySelector('#gallery-pagination');
+  const counter = galleryCarousel.querySelector('#gallery-counter');
+  const controls = galleryCarousel.querySelector('.gallery-controls');
   let activeIndex = 0;
   let galleryTimer;
+  let isPlaying = slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let touchStartX = null;
+
+  const paginationButtons = slides.map((slide, index) => {
+    const button = document.createElement('button');
+    button.className = 'gallery-dot';
+    button.type = 'button';
+    button.setAttribute('aria-current', 'false');
+    button.setAttribute('aria-label', `Show slide ${index + 1}: ${formatCaption(galleryImages[index])}`);
+    button.addEventListener('click', () => {
+      showSlide(index);
+      startGalleryTimer();
+    });
+    pagination.appendChild(button);
+    return button;
+  });
 
   const showSlide = (nextIndex) => {
+    activeIndex = (nextIndex + slides.length) % slides.length;
     slides.forEach((slide, index) => {
-      slide.classList.toggle('is-active', index === nextIndex);
+      const isActive = index === activeIndex;
+      slide.classList.toggle('is-active', isActive);
+      slide.setAttribute('aria-hidden', String(!isActive));
+      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${formatCaption(galleryImages[index])}`);
+      paginationButtons[index].setAttribute('aria-current', String(isActive));
     });
-    activeIndex = nextIndex;
+    counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
   };
 
   const startGalleryTimer = () => {
     clearInterval(galleryTimer);
-    galleryTimer = setInterval(() => {
-      const nextIndex = (activeIndex + 1) % slides.length;
-      showSlide(nextIndex);
-    }, 10000);
+    if (isPlaying) {
+      galleryTimer = setInterval(() => showSlide(activeIndex + 1), 10000);
+    }
   };
 
   if (slides.length > 1) {
+    previousButton.addEventListener('click', () => {
+      showSlide(activeIndex - 1);
+      startGalleryTimer();
+    });
+    nextButton.addEventListener('click', () => {
+      showSlide(activeIndex + 1);
+      startGalleryTimer();
+    });
+    toggleButton.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      toggleButton.textContent = isPlaying ? 'Pause' : 'Play';
+      toggleButton.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} slideshow`);
+      gallerySlidesContainer.setAttribute('aria-live', isPlaying ? 'off' : 'polite');
+      startGalleryTimer();
+    });
+    galleryCarousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showSlide(activeIndex - 1);
+        startGalleryTimer();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showSlide(activeIndex + 1);
+        startGalleryTimer();
+      }
+    });
+    gallerySlidesContainer.addEventListener('pointerdown', (event) => {
+      touchStartX = event.pointerType === 'touch' ? event.clientX : null;
+    });
+    gallerySlidesContainer.addEventListener('pointerup', (event) => {
+      if (touchStartX === null) return;
+      const distance = event.clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) < 50) return;
+      showSlide(activeIndex + (distance < 0 ? 1 : -1));
+      startGalleryTimer();
+    });
+    gallerySlidesContainer.addEventListener('pointercancel', () => {
+      touchStartX = null;
+    });
+
+    showSlide(0);
+    toggleButton.textContent = isPlaying ? 'Pause' : 'Play';
+    toggleButton.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} slideshow`);
+    gallerySlidesContainer.setAttribute('aria-live', isPlaying ? 'off' : 'polite');
     startGalleryTimer();
+  } else {
+    previousButton.hidden = true;
+    nextButton.hidden = true;
+    controls.hidden = true;
   }
 }
 

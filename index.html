@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hezekial Marete helps leaders build human performance for an AI-shaped world.">
   <meta name="theme-color" content="#17152f">
-  <title>Hezekial Marete - Profile Page</title>
+  <title>Hezekial Marete | ICT Infrastructure & Digital Transformation Advocate in Kenya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,8 @@
       <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="eyebrow eyebrow-light" id="home"><span class="eyebrow-line"></span>The inner drive</p>
-        <h1 id="hero-title">Believe, Prosper<br><em>Embracing the future.</em></h1>
+        <h1 id="hero-title">Hezekial Marete</em></h1>
+        <h2 class="hero-subtitle">Believer in Technology & Digital Transformation</h2>
         <p class="hero-intro">Not just smarter technology. It's people with the confidence, purpose, and resilience to make it matter.</p>
         
       </div>
@@ -54,18 +55,26 @@
       </figure>
     </section>
 
-    <section class="gallery-section section-wrap" id="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-header">
+    <section class="gallery-section section-wrap" aria-label="Photo gallery">
+      <div class="gallery-header"id="gallery">
         <p class="eyebrow"><span class="eyebrow-line"></span> Gallery</p>
-        <h2 id="gallery-title">Moments in motion</h2>
       </div>
-      <div class="gallery-slider" aria-live="polite">
-        <div class="gallery-slides" id="gallery-slides"></div>
+      <div class="gallery-carousel" id="gallery-carousel" role="region" aria-roledescription="carousel" aria-label="Photo gallery">
+        <div class="gallery-slider">
+          <div class="gallery-slides" id="gallery-slides" aria-live="off"></div>
+          <button class="gallery-arrow gallery-arrow-prev" id="gallery-prev" type="button" aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+          <button class="gallery-arrow gallery-arrow-next" id="gallery-next" type="button" aria-label="Next slide"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="gallery-controls">
+          <button class="gallery-toggle" id="gallery-toggle" type="button" aria-label="Pause slideshow">Pause</button>
+          <div class="gallery-pagination" id="gallery-pagination" role="group" aria-label="Choose a slide"></div>
+          <span class="gallery-counter" id="gallery-counter" aria-live="off"></span>
+        </div>
       </div>
     </section>
 
-    <section class="framework-section" id="framework" aria-labelledby="framework-title">
-      <div class="framework-top section-wrap">
+    <section class="framework-section"  aria-labelledby="framework-title">
+      <div class="framework-top section-wrap"id="framework">
         <div class="framework-copy">
           <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> The practical model</p>
           <h2 id="framework-title">The <span class="gold-text">Framework</span><sup>™</sup></h2>
@@ -94,48 +103,78 @@
       </div>
     </section>
 
-    <section style="background-color: rgb(215, 227, 149);" class="work-section section-wrap" id="work" aria-labelledby="work-title">
+    <section style="background-color: rgb(215, 227, 149);" class="work-section section-wrap"  aria-labelledby="work-title">
       <div class="work-intro">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Keep updated</p>
+        <p class="eyebrow" id="work"><span class="eyebrow-line"></span> Keep updated</p>
         <h2 id="work-title">Together we bring out the <em>best in us.</em></h2>
-        <p>Here to reach out to you and join in shaping what's next.</p>
+        <p>Currently, no upcoming events.</p>
       </div>
       <div class="work-list">
         <article class="work-row">
           <span class="work-index">01</span>
-          <div><p class="work-label">Pending</p><h3>We will keep you updated.</h3><p>Currently, no upcoming events.</p>
-        <br>
+          <div><p class="work-label">We will keep you posted.</p>
         <img src="Gallery/Hezekial Marete - Sharing a cup of tea with colleagues.jpg" alt="Together we prosper" loading="lazy">
-        </div>
-          
+        </div>  
         </article>
-        
       </div>
     </section>
 
-    <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+    <section class="contact-section section-wrap" aria-labelledby="contact-title">
       <div class="contact-image">
         <img src="Gallery/Content.JPG" alt="A team in conversation around a conference table" loading="lazy">
         <span>Make the next move.</span>
       </div>
       <div class="contact-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Get in touch</p>
+        <p class="eyebrow" id="contact"><span class="eyebrow-line"></span> Get in touch</p>
         <h2 id="contact-title">Let's build people<br>who thrive <em>through change.</em></h2>
-        <article>Let's connect and explore how we can work together to create meaningful impact.<br><br>Email : <em>hezekialmarete@gmail.com</em><br><br>Whatsapp : <em>+254 721 162942</em></article><br>
+        
+        <form class="contact-form" action="https://formsubmit.co/hezekialmarete@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from your website">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-form-honeypot" aria-hidden="true">
+          <div class="contact-form-row">
+            <div class="contact-form-field">
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+            </div>
+            <div class="contact-form-field">
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="_replyto" type="email" autocomplete="email" placeholder=" " required>
+            </div>
+          </div>
+          <div class="contact-form-field">
+            <label for="contact-message">How can we work together?</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder=" " required></textarea>
+          </div>
+          <button class="button button-dark" type="submit">Send message <span aria-hidden="true">→</span></button>
+        </form>
         
         <div class="social-links" aria-label="Social media links">
-        <a href="https://www.linkedin.com/in/hezekialmarete/" target="_blank" rel="noreferrer" aria-label="LinkedIn">LinkedIn</a><span></span><span></span><span></span><span></span><span></span><span></span>
-        <a href="https://www.facebook.com/profile.php?id=100088083769277" target="_blank" rel="noreferrer" aria-label="Facebook">Facebook</a><span></span><span></span><span></span><span></span><span></span><span></span>
-        <a href="https://x.com/Marete_Hezekial" target="_blank" rel="noreferrer" aria-label="X">X</a><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        <a href="https://www.instagram.com/hezekial.marete?cplk=MWQ1azFvODNjbmp0Yw==" target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a>
-      </div><br>
+          <a href="https://www.linkedin.com/in/hezekialmarete/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31ZM5.36 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.14 20.45H3.58V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.22 0Z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=100088083769277" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14c-.3-.04-1.35-.14-2.57-.14-2.55 0-4.3 1.55-4.3 4.4v2.2H7.04v3.2h2.88V21h3.58Z"/></svg>
+          </a>
+          <a href="https://x.com/Marete_Hezekial" target="_blank" rel="noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.4L5.58 22H2.45l7.25-8.29L1.8 2h6.4l4.43 6.96L18.9 2Zm-1.1 17.86h1.73L7.26 4.03H5.4L17.8 19.86Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/hezekial.marete?cplk=MWQ1azFvODNjbmp0Yw==" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm4.5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+          </a>
+        </div><br>
       </div>
     </section>
   </main>
      <section class="proof-strip" id="proof" aria-label="Selected organizations">
       <p>In good company</p>
-      <div class="proof-names" aria-label="Organizations Hezekial has worked with">
-        <span>Learning Equality</span><span>The Thika Alumni Trust</span><span>Vault Electronics</span><span>Team4Tech</span><span>Google</span><span>Land & Life Foundation</span>
+      <div class="proof-logos" aria-label="Organizations Hezekial has worked with">
+        <span class="proof-logo proof-logo-dark"><img src="assets/logos/learning-equality.svg" alt="Learning Equality logo" width="73" height="49" loading="lazy"></span>
+        <span class="proof-logo"><img src="assets/logos/thika-alumni-trust.png" alt="The Thika Alumni Trust logo" width="511" height="277" loading="lazy"></span>
+        <span class="proof-logo"><img src="assets/logos/vault-electronics.png" alt="Vault Electronics logo" width="1006" height="250" loading="lazy"></span>
+        <span class="proof-logo"><img src="assets/logos/team4tech.png" alt="Team4Tech logo" width="800" height="800" loading="lazy"></span>
+        <span class="proof-logo"><img src="assets/logos/google.png" alt="Google logo" width="544" height="184" loading="lazy"></span>
+        <span class="proof-logo proof-logo-dark"><img src="assets/logos/land-and-life-foundation.png" alt="Land &amp; Life Foundation logo" width="340" height="184" loading="lazy"></span>
+        <span class="proof-logo"><img src="assets/logos/pace-by-tusk.png" alt="PACE by Tusk logo" width="600" height="137" loading="lazy"></span>
       </div>
     </section>
   <footer class="site-footer">

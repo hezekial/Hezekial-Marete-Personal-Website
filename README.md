@@ -15,3 +15,7 @@ Open `index.html` in a browser. No build step or package installation is require
 ## Customize
 
 Update the text and links in `index.html`, including the scheduling URL and phone number. Replace the Unsplash image URLs with approved photos before publishing. The 4P diagram is built from HTML and CSS and can be adjusted in `styles.css`.
+
+The contact form submits through FormSubmit to `hezekialmarete@gmail.com`. Confirm the verification email from FormSubmit before expecting messages to be delivered.
+
+The proof-strip organization logos are stored in `assets/logos/`.
