@@ -43,11 +43,6 @@ const galleryImages = [
     caption: 'Certification from Hon. John Kinoti',
   },
   {
-    src: 'Gallery/Hezekial-Marete-Electrical_installation.JPG',
-    alt: 'Hezekial Marete working on an electrical installation.',
-    caption: 'Electrical installation work',
-  },
-  {
     src: 'Gallery/Hezekial-Marete-Provisioning-of-new-devices.JPG',
     alt: 'Hezekial Marete setting up a device beside an interactive display.',
     caption: 'Provisioning new devices',
@@ -56,11 +51,6 @@ const galleryImages = [
     src: 'Gallery/Hezekial-Marete-Sharing-a-cup-of-tea-with-colleagues.jpg',
     alt: 'Hezekial Marete sharing tea with colleagues at Borana Conservancy.',
     caption: 'Sharing tea with colleagues',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Smart-Board-demonstration-by-Vault-Electronics.JPG',
-    alt: 'Hezekial Marete demonstrating a smart board to a classroom audience.',
-    caption: 'Smart board demonstration',
   },
   {
     src: 'Gallery/Hezekial-Marete-Technical_assistance.JPG',
@@ -83,11 +73,6 @@ const galleryImages = [
     caption: 'Certification at Lewa Education Program',
   },
   {
-    src: 'Gallery/Hezekial-Marete-Inspire.jpeg',
-    alt: 'Hezekial Marete shaking hands with a colleague at an Inspired Kenya event.',
-    caption: 'Inspired Kenya event',
-  },
-  {
     src: 'Gallery/Hezekial-Marete-Profile2.jpg',
     alt: 'Portrait of Hezekial Marete looking thoughtfully to the side outdoors.',
     caption: 'Outdoor portrait',
@@ -98,19 +83,9 @@ const galleryImages = [
     caption: 'At sunset',
   },
   {
-    src: 'Gallery/Hezekial-Marete-Technician.JPG',
-    alt: 'Hezekial Marete setting up a tablet device at a work table.',
-    caption: 'Setting up a tablet',
-  },
-  {
     src: 'Gallery/Hezekial-Marete-@-Gundua-Sch.jpg',
     alt: 'Portrait of Hezekial Marete at Gundua School.',
     caption: 'Gundua School',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-DDC.jpg',
-    alt: 'Hezekial Marete seated among delegates at a DDC event.',
-    caption: 'DDC event',
   },
   {
     src: 'Gallery/Hezekial-Marete-Hon-Kanyanya.jpg',
@@ -121,11 +96,6 @@ const galleryImages = [
     src: 'Gallery/Hezekial-Marete-Tablets-deployment.jpg',
     alt: 'Hezekial Marete demonstrating a tablet in a classroom.',
     caption: 'Tablet deployment in a classroom',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Ura Gate Sch.jpg',
-    alt: 'Hezekial Marete helping a student use a tablet at Ura Gate School.',
-    caption: 'Supporting learners at Ura Gate School',
   },
 ];
 
