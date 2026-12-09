@@ -63,6 +63,11 @@ const galleryImages = [
     caption: 'Tree planting at Lewa',
   },
   {
+    src: 'Gallery/Hezekial_Marete_Green_Spaces_Marathon.jpg',
+    alt: 'Hezekial Marete wearing a Green Spaces Half Marathon race bib outdoors.',
+    caption: 'Green Spaces Half Marathon',
+  },
+  {
     src: 'Gallery/Hezekial-Marete-Mentorship-programme-at-Lewa-Education-Centre.JPG',
     alt: 'Hezekial Marete speaking to learners during a mentorship session.',
     caption: 'Mentorship at Lewa Education Centre',
