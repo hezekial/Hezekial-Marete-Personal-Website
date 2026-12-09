@@ -31,104 +31,12 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu();
 });
 
-const galleryImages = [
-  {
-    src: 'Gallery/Hezekial-Marete-@-Borana-Conservancy.jpeg',
-    alt: 'Hezekial Marete and a colleague beside a vehicle at Borana Conservancy.',
-    caption: 'At Borana Conservancy',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Awarded-certification-by-Hon.-John-Kinoti.jpg',
-    alt: 'Hezekial Marete receiving a certificate from Hon. John Kinoti.',
-    caption: 'Certification from Hon. John Kinoti',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Provisioning-of-new-devices.JPG',
-    alt: 'Hezekial Marete setting up a device beside an interactive display.',
-    caption: 'Provisioning new devices',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Sharing-a-cup-of-tea-with-colleagues.jpg',
-    alt: 'Hezekial Marete sharing tea with colleagues at Borana Conservancy.',
-    caption: 'Sharing tea with colleagues',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Technical_assistance.JPG',
-    alt: 'Hezekial Marete helping colleagues with laptop computers.',
-    caption: 'Technical assistance',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Tree-planting-Exercise-at-Lewa-Education-Office.jpeg',
-    alt: 'Hezekial Marete digging a hole while planting a tree.',
-    caption: 'Tree planting at Lewa',
-  },
-  {
-    src: 'Gallery/Hezekial_Marete_Green_Spaces_Marathon.jpg',
-    alt: 'Hezekial Marete wearing a Green Spaces Half Marathon race bib outdoors.',
-    caption: 'Green Spaces Half Marathon',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Mentorship-programme-at-Lewa-Education-Centre.JPG',
-    alt: 'Hezekial Marete speaking to learners during a mentorship session.',
-    caption: 'Mentorship at Lewa Education Centre',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Certification.jpeg',
-    alt: 'Hezekial Marete receiving a certificate alongside a colleague at the Lewa Education Program.',
-    caption: 'Certification at Lewa Education Program',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Profile2.jpg',
-    alt: 'Portrait of Hezekial Marete looking thoughtfully to the side outdoors.',
-    caption: 'Outdoor portrait',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Sunset.jpg',
-    alt: 'Silhouette of Hezekial Marete holding a drink as the sun sets.',
-    caption: 'At sunset',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-@-Gundua-Sch.jpg',
-    alt: 'Portrait of Hezekial Marete at Gundua School.',
-    caption: 'Gundua School',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Hon-Kanyanya.jpg',
-    alt: 'Hezekial Marete and Hon. Kanyanya holding a certificate at an event.',
-    caption: 'With Hon. Kanyanya',
-  },
-  {
-    src: 'Gallery/Hezekial-Marete-Tablets-deployment.jpg',
-    alt: 'Hezekial Marete demonstrating a tablet in a classroom.',
-    caption: 'Tablet deployment in a classroom',
-  },
-];
-
 const gallerySlidesContainer = document.querySelector('#gallery-slides');
 const galleryCarousel = document.querySelector('#gallery-carousel');
 
 if (gallerySlidesContainer && galleryCarousel) {
-  const slides = galleryImages.map(({ src, alt, caption: captionText }, index) => {
-    const slide = document.createElement('div');
-    slide.className = index === 0 ? 'gallery-slide is-active' : 'gallery-slide';
-    slide.setAttribute('role', 'group');
-    slide.setAttribute('aria-roledescription', 'slide');
-
-    const image = document.createElement('img');
-    image.src = src;
-    image.alt = alt;
-    image.loading = index === 0 ? 'eager' : 'lazy';
-
-    const caption = document.createElement('div');
-    caption.className = 'gallery-caption';
-    const captionLabel = document.createElement('span');
-    captionLabel.textContent = captionText;
-    caption.appendChild(captionLabel);
-    slide.append(image, caption);
-    return slide;
-  });
-
-  slides.forEach((slide) => gallerySlidesContainer.appendChild(slide));
+  const slides = Array.from(gallerySlidesContainer.querySelectorAll('.gallery-slide'));
+  const captions = slides.map((slide) => slide.querySelector('.gallery-caption span').textContent.trim());
 
   const previousButton = galleryCarousel.querySelector('#gallery-prev');
   const nextButton = galleryCarousel.querySelector('#gallery-next');
@@ -146,7 +54,7 @@ if (gallerySlidesContainer && galleryCarousel) {
     button.className = 'gallery-dot';
     button.type = 'button';
     button.setAttribute('aria-current', 'false');
-    button.setAttribute('aria-label', `Show slide ${index + 1}: ${galleryImages[index].caption}`);
+    button.setAttribute('aria-label', `Show slide ${index + 1}: ${captions[index]}`);
     button.addEventListener('click', () => {
       showSlide(index);
       startGalleryTimer();
@@ -161,7 +69,7 @@ if (gallerySlidesContainer && galleryCarousel) {
       const isActive = index === activeIndex;
       slide.classList.toggle('is-active', isActive);
       slide.setAttribute('aria-hidden', String(!isActive));
-      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${galleryImages[index].caption}`);
+      slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${captions[index]}`);
       paginationButtons[index].setAttribute('aria-current', String(isActive));
     });
     counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
